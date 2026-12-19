@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFI Mishu — Global E-Commerce & AI Commerce Showcase</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brandBlue: '#1877F2',
+            brandViolet: '#5d4ff7',
+          },
+          boxShadow: {
+            'logo-glow': '0 0 24px rgba(24, 119, 242, 0.55), 0 0 48px rgba(93, 79, 247, 0.25)',
+            'card-dark': '0 10px 30px -10px rgba(0, 0, 0, 0.55)',
+          },
+          keyframes: {
+            bounceIn: {
+              '0%': { transform: 'scale(0.3) translateY(20px)', opacity: '0' },
+              '55%': { transform: 'scale(1.08) translateY(-4px)', opacity: '1' },
+              '75%': { transform: 'scale(0.95) translateY(2px)' },
+              '100%': { transform: 'scale(1) translateY(0)' },
+            },
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            'bounce-in': 'bounceIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+            'fade-slide-up': 'fadeSlideUp 0.25s ease-out forwards',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Ensure zero horizontal overflow across all viewports */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    /* Custom subtle scrollbar for category tabs and drawers */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth zoom transition inside Quick-View modal */
+    .zoom-stage img {
+      transition: transform 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+  <!-- ==================== GLOBAL CONFIGURATION ==================== -->
+  <script>
+    const STORE_CONFIG = {
+      brandName: "MFI Mishu",
+      designerImage: "./mishu1.png",
+      portfolioHubUrl: "REPLACE_WITH_MAIN_PORTFOLIO_URL",
+      telegramUrl: "https://t.me/Mfimishu0",
+      whatsappUrl: "https://wa.me/REPLACE_WITH_WHATSAPP_NUMBER",
+      email: "mishuislam0135@gmail.com",
+      demoWebhookEndpoint: "REPLACE_WITH_WEBHOOK_URL",
+      paymentUiOptions: [
+        "Card UI (Stripe-ready)",
+        "Bank Transfer UI (Manual/Escrow)",
+        "bKash UI",
+        "Nagad UI",
+        "COD UI"
+      ]
+    };
+  </script>
+
+  <!-- ==================== TOP BANNER DISCLAIMER ==================== -->
+  <div class="w-full bg-gradient-to-r from-[#1877F2] via-[#3b62f5] to-[#5d4ff7] text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-300 animate-pulse shrink-0" aria-hidden="true"></span>
+      <span>Interactive Frontend Demo (GitHub Pages Static Host) — Mock checkout UI; production banking/Stripe/webhooks are wired server-side per client spec.</span>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-[#070B14]/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Name -->
+      <a href="#top" class="flex items-center gap-3 shrink-0 group focus:outline-none focus:ring-2 focus:ring-[#1877F2] rounded-xl p-1" aria-label="MFI Mishu Home">
+        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#1877F2] to-[#5d4ff7] flex items-center justify-center text-white font-display font-bold text-xl shadow-logo-glow group-hover:scale-105 transition-transform">
+          M
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div id="brand-name-display" class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">MFI Mishu</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Global AI Commerce</div>
+        </div>
+      </a>
+
+      <!-- AI-Assisted Search Bar (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-xl mx-4 relative">
+        <label for="ai-search-input" class="sr-only">AI-assisted product search</label>
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+          <svg class="w-4 h-4 text-[#1877F2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+        </div>
+        <input
+          id="ai-search-input"
+          type="search"
+          placeholder="Try AI search: 'dark minimalist tech under $150' or 'wireless audio'..."
+          class="w-full pl-10 pr-24 py-2.5 rounded-2xl text-sm bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1877F2] focus:border-transparent transition"
+        />
+        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider bg-[#1877F2]/10 text-[#1877F2] dark:bg-[#5d4ff7]/20 dark:text-indigo-300 pointer-events-none">
+          AI Filter
+        </span>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Architecture Drawer Button -->
+        <button
+          id="open-arch-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-[#1877F2] hover:text-[#1877F2] dark:hover:text-[#5d4ff7] transition focus:outline-none focus:ring-2 focus:ring-[#1877F2]"
+          aria-label="Open Architecture and Backend Readiness Drawer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+          </svg>
+          <span class="hidden sm:inline">Architecture</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-[#1877F2] transition focus:outline-none focus:ring-2 focus:ring-[#1877F2]"
+          aria-label="Toggle Dark and Light Mode"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.73 0l-.7-.7M6.34 6.34l-.7-.7M12 7a5 5 0 100 10 5 5 0 000-10z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          id="open-cart-btn"
+          type="button"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#1877F2] to-[#5d4ff7] shadow-lg shadow-[#1877F2]/25 hover:opacity-95 active:scale-[0.98] transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1877F2] dark:focus:ring-offset-[#070B14]"
+          aria-label="Open Shopping Cart"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cart-badge-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-white text-[#1877F2]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile AI Search Bar -->
+    <div class="md:hidden px-4 pb-3">
+      <label for="ai-search-input-mobile" class="sr-only">AI-assisted product search</label>
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <svg class="w-4 h-4 text-[#1877F2]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+        </div>
+        <input
+          id="ai-search-input-mobile"
+          type="search"
+          placeholder="AI search: 'under $200', 'studio', 'minimal'..."
+          class="w-full pl-9 pr-16 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1877F2]"
+        />
+        <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase text-[#1877F2] dark:text-indigo-300 bg-[#1877F2]/10 px-1.5 py-0.5 rounded">AI</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <section class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1321] p-6 sm:p-10 lg:p-12 mb-10">
+      <!-- Decorative gradient orbs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#1877F2]/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#5d4ff7]/20 blur-3xl"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#1877F2]/10 text-[#1877F2] dark:bg-[#5d4ff7]/20 dark:text-indigo-300 border border-[#1877F2]/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1877F2] dark:bg-indigo-400"></span>
+            Global E-Commerce &amp; AI Commerce Architecture
+          </div>
+          <h1 class="font-display font-bold text-3xl sm:text-5xl tracking-tight leading-[1.1] text-slate-900 dark:text-white">
+            Conversion-first storefronts engineered for <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#1877F2] to-[#5d4ff7]">speed &amp; scale.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+            Explore an interactive showcase with AI-assisted semantic filtering, quick-view zoom &amp; color swatches, live cart calculations, and Stripe/bKash/Nagad/Escrow checkout UI readiness.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#catalog" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#1877F2] to-[#5d4ff7] shadow-lg shadow-[#1877F2]/25 hover:opacity-95 transition">
+              Explore Catalog
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button id="hero-arch-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:border-[#1877F2] hover:text-[#1877F2] transition">
+              View Backend Readiness
+            </button>
+          </div>
+        </div>
+
+        <!-- Designer / Showcase Card -->
+        <div class="lg:col-span-4">
+          <div class="relative h-full min-h-[156px] rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/90 dark:bg-slate-900/70 p-3.5 pr-9 overflow-hidden flex items-center">
+            <div class="w-full grid grid-cols-12 gap-3 items-center">
+              <div class="col-span-5">
+                <img
+                  id="hero-slide-image"
+                  src="./mishu1.png"
+                  alt="MFI Mishu Featured Showcase"
+                  onerror="this.onerror=null;this.src=window.buildProductRenderSvg('MFI Mishu','AI Commerce UI','#1877F2','#5d4ff7','hub');"
+                  class="w-full aspect-square rounded-xl object-cover ring-1 ring-[#1877F2]/35 transition-opacity duration-300"
+                />
+              </div>
+              <div class="col-span-7 min-w-0 space-y-1">
+                <div id="hero-slide-offer" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#1877F2]/15 text-[#1877F2] dark:text-indigo-300">Featured Spec</div>
+                <div id="hero-slide-title" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">MFI Mishu</div>
+                <p id="hero-slide-sub" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug line-clamp-2">Frontend &amp; AI Commerce UI Designer</p>
+              </div>
+            </div>
+            <!-- Side-aligned 5-dot slider controls -->
+            <div id="hero-side-dots" class="absolute right-2.5 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5" role="tablist" aria-label="Hero showcase slides"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCROLLABLE CATEGORY TABS & AI HINT ==================== -->
+    <section id="catalog" class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Curated AI Commerce Catalog</h2>
+          <p id="ai-filter-status" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Showing all products across global categories</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="sort-select" class="sr-only">Sort products</label>
+          <select id="sort-select" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#1877F2]">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Scrollable Category Tabs (overflow-x-auto whitespace-nowrap) -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pb-2" role="tablist" aria-label="Product categories">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCT GRID ==================== -->
+    <section aria-label="Product Grid">
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JavaScript -->
+      </div>
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+        <p class="font-display font-semibold text-lg text-slate-700 dark:text-slate-200">No products matched your AI search.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try clearing filters or searching for "audio", "watch", "studio", or "under $200".</p>
+        <button id="reset-filters-btn" type="button" class="mt-4 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[#1877F2] hover:bg-blue-600 transition">Reset All Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070B14] py-8 pb-24 sm:pb-12 px-4 sm:px-6 lg:px-8 sm:pr-28">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#1877F2] to-[#5d4ff7] text-white font-display font-bold flex items-center justify-center text-xs shadow-logo-glow">M</span>
+        <span>&copy; <span id="footer-year">2026</span> <strong class="text-slate-800 dark:text-slate-200">MFI Mishu</strong> — Interactive Static Commerce UI Showcase.</span>
+      </div>
+      <div class="flex items-center flex-wrap gap-4">
+        <a href="https://t.me/Mfimishu0" target="_blank" rel="noopener noreferrer" class="hover:text-[#1877F2] transition">Telegram</a>
+        <a id="footer-email-link" href="mailto:mishuislam0135@gmail.com" class="hover:text-[#1877F2] transition">Email</a>
+        <button id="footer-arch-btn" type="button" class="hover:text-[#1877F2] transition">UI Spec Notes</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== QUICK-VIEW MODAL (WITH ZOOM & SWATCHES) ==================== -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0D1321] border border-slate-200 dark:border-slate-700 shadow-2xl animate-fade-slide-up">
+      <button id="qv-close-btn" type="button" class="sticky top-4 float-right mr-4 mt-4 z-20 p-2 rounded-full bg-slate-100/95 dark:bg-slate-800/95 text-slate-700 dark:text-slate-200 hover:bg-[#1877F2] hover:text-white shadow transition" aria-label="Close Quick-View Modal">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 clear-both">
+        <!-- Zoomable Image Stage -->
+        <div class="p-6 bg-slate-100 dark:bg-slate-900/60 flex flex-col justify-center">
+          <div id="qv-zoom-stage" class="zoom-stage relative overflow-hidden rounded-2xl aspect-square bg-slate-200 dark:bg-slate-800 cursor-zoom-in">
+            <img id="qv-image" src="" alt="" onerror="this.onerror=null;this.src=buildProductRenderSvg('MFI Mishu','Studio Render','#1877F2','#5d4ff7');" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex items-center justify-between mt-3 text-xs text-slate-500 dark:text-slate-400">
+            <span>Click or hover image to zoom</span>
+            <div class="flex items-center gap-3">
+              <button id="qv-zoom-toggle" type="button" class="text-[#1877F2] font-semibold hover:underline">Toggle Zoom</button>
+              <button id="qv-zoom-reset" type="button" class="text-slate-500 dark:text-slate-300 font-semibold hover:underline">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="p-6 sm:p-8 pr-10 sm:pr-12 flex flex-col justify-between gap-5">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-2 pr-8 flex-wrap">
+              <span id="qv-category" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#1877F2]/10 text-[#1877F2] dark:bg-[#5d4ff7]/20 dark:text-indigo-300"></span>
+              <span id="qv-rating" class="text-xs font-semibold text-amber-500 shrink-0 whitespace-nowrap"></span>
+            </div>
+            <h3 id="qv-title" class="font-display font-bold text-2xl text-slate-900 dark:text-white"></h3>
+            <p id="qv-price" class="font-display font-bold text-2xl text-[#1877F2] dark:text-indigo-400 mt-2"></p>
+            <p id="qv-description" class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"></p>
+
+            <!-- Color Swatches -->
+            <div class="mt-6">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                Color Swatch: <span id="qv-selected-swatch-label" class="text-slate-900 dark:text-white"></span>
+              </div>
+              <div id="qv-swatches" class="flex items-center gap-2.5 flex-wrap"></div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
+            <button id="qv-add-to-cart" type="button" class="flex-1 py-3 px-5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#1877F2] to-[#5d4ff7] shadow-lg shadow-[#1877F2]/25 hover:opacity-95 transition">
+              Add to Cart
+            </button>
+            <button id="qv-buy-now-btn" type="button" class="flex-1 py-3 px-5 rounded-xl text-sm font-semibold border border-[#1877F2]/40 text-[#1877F2] dark:text-indigo-300 bg-[#1877F2]/10 hover:bg-[#1877F2]/20 transition">
+              Buy Now
+            </button>
+          </div>
+          <div id="qv-demo-toast" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium bg-amber-500/15 border border-amber-400/40 text-amber-700 dark:text-amber-300">
+            Demo Preview Notice: This is a static frontend showcase. Real Buy Now checkout &amp; payment webhooks are not active yet.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="w-full max-w-md h-full bg-white dark:bg-[#0D1321] border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+      <!-- Cart Header -->
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="cart-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Your Cart</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Live totals calculated client-side</p>
+        </div>
+        <button id="cart-close-btn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" aria-label="Close Shopping Cart">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Cart Footer / Totals -->
+      <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 space-y-3">
+        <div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-slate-900 dark:text-white">$0.00</span>
+        </div>
+        <div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+          <span>Estimated Shipping</span>
+          <span id="cart-shipping" class="font-semibold text-emerald-600 dark:text-emerald-400">Free</span>
+        </div>
+        <div class="flex justify-between text-base font-display font-bold pt-2 border-t border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button id="proceed-checkout-btn" type="button" class="w-full py-3 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#1877F2] to-[#5d4ff7] shadow-lg shadow-[#1877F2]/25 hover:opacity-95 transition disabled:opacity-50 disabled:cursor-not-allowed">
+          Proceed to Checkout UI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL (PAYMENT READINESS + JSON PAYLOAD) ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0D1321] border border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-8 animate-fade-slide-up">
+      <button id="checkout-close-btn" type="button" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" aria-label="Close Checkout Modal">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 id="checkout-title" class="font-display font-bold text-2xl text-slate-900 dark:text-white">Mock Checkout UI</h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Frontend demonstration only. Select a payment interface and inspect the generated Order JSON payload ready for webhook integration.
+      </p>
+
+      <!-- Payment Method Readiness Options -->
+      <div class="mt-6">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Payment Readiness Options</h4>
+        <div id="payment-options-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Populated from STORE_CONFIG.paymentUiOptions -->
+        </div>
+      </div>
+
+      <!-- Production Readiness Checklist -->
+      <div class="mt-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Server-Side Readiness Checklist</h4>
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">&#10003;</span> Client-side cart hash &amp; quantity validation</li>
+          <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">&#10003;</span> Stripe / bKash / Nagad UI state adapters ready</li>
+          <li class="flex items-center gap-2"><span class="text-amber-500 font-bold">&#9679;</span> Webhook endpoint: <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[11px] break-all" id="webhook-endpoint-display">REPLACE_WITH_WEBHOOK_URL</code></li>
+        </ul>
+      </div>
+
+      <!-- View Order JSON Payload Toggle -->
+      <div class="mt-5">
+        <button id="toggle-json-btn" type="button" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#1877F2] dark:text-indigo-400 hover:underline">
+          <span>View Order JSON Payload</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </button>
+        <div id="json-payload-wrapper" class="hidden mt-3">
+          <pre id="json-payload-pre" class="p-4 rounded-2xl bg-slate-950 text-emerald-300 text-xs overflow-x-auto max-h-60 border border-slate-800"></pre>
+        </div>
+      </div>
+
+      <!-- Place Demo Order Action -->
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button id="confirm-demo-order-btn" type="button" class="flex-1 py-3 px-5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#1877F2] to-[#5d4ff7] shadow-lg shadow-[#1877F2]/25 hover:opacity-95 transition">
+          Simulate Order Submission
+        </button>
+      </div>
+      <div id="order-success-banner" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium">
+        Demo order payload generated successfully! No real charge was made.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ARCHITECTURE & BACKEND READINESS DRAWER ==================== -->
+  <div id="arch-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="arch-title">
+    <div class="w-full max-w-lg h-full bg-white dark:bg-[#0D1321] border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="arch-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Architecture &amp; Backend Readiness</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Production deployment blueprint</p>
+        </div>
+        <button id="arch-close-btn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" aria-label="Close Architecture Drawer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-5 text-sm text-slate-600 dark:text-slate-300">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+          <h4 class="font-display font-semibold text-slate-900 dark:text-white mb-1.5">1. Static Host Layer (Current)</h4>
+          <p class="text-xs leading-relaxed">Zero-build single-file HTML5 + Tailwind CDN + Vanilla JS. Ready for instant GitHub Pages, Cloudflare Pages, or Netlify hosting with sub-second FCP.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+          <h4 class="font-display font-semibold text-slate-900 dark:text-white mb-1.5">2. Payment &amp; Escrow Webhooks</h4>
+          <p class="text-xs leading-relaxed">Swap <code class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800">demoWebhookEndpoint</code> with a Node.js/Next.js/FastAPI endpoint verifying Stripe signatures, bKash tokenized checkout callbacks, or manual bank escrow references.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+          <h4 class="font-display font-semibold text-slate-900 dark:text-white mb-1.5">3. AI Search &amp; Recommendations</h4>
+          <p class="text-xs leading-relaxed">Currently powered by deterministic intent parsing (price ceiling, keyword &amp; category extraction). Drop-in upgrade path to vector embeddings (pgvector / Pinecone).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAP-SAFE FLOATING CONTACT WIDGET ==================== -->
+  <div id="floating-contact-widget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none">
+    <!-- Quick Message Composer Popover -->
+    <div id="contact-composer" class="pointer-events-auto hidden w-72 sm:w-80 rounded-2xl bg-white dark:bg-[#0D1321] border border-slate-200 dark:border-slate-700 shadow-2xl p-4 animate-bounce-in">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-display font-bold text-sm text-slate-900 dark:text-white">Quick Message</span>
+        <button id="composer-close-btn" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs" aria-label="Close message composer">&times;</button>
+      </div>
+      <textarea id="composer-text" rows="2" placeholder="Ask about custom e-commerce, AI search, or webhooks..." class="w-full rounded-xl p-2.5 text-xs bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#1877F2]"></textarea>
+      <div class="flex items-center justify-between gap-2 mt-2.5">
+        <button id="send-composer-tg" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-[#1877F2] text-white hover:bg-blue-600 transition">Telegram</button>
+        <button id="send-composer-email" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 dark:bg-slate-700 text-white hover:opacity-90 transition">Email</button>
+      </div>
+    </div>
+
+    <!-- Bounce-out Channel Buttons -->
+    <div id="contact-channels" class="pointer-events-auto hidden flex-col items-end gap-2">
+      <a id="cw-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="animate-bounce-in inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-emerald-500 text-white shadow-lg hover:scale-105 transition" aria-label="Contact via WhatsApp">
+        <span>WhatsApp</span>
+      </a>
+      <a id="cw-telegram" href="#" target="_blank" rel="noopener noreferrer" class="animate-bounce-in inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-[#0088cc] text-white shadow-lg hover:scale-105 transition" aria-label="Contact via Telegram">
+        <span>Telegram</span>
+      </a>
+      <a id="cw-gmail" href="#" class="animate-bounce-in inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-rose-500 text-white shadow-lg hover:scale-105 transition" aria-label="Contact via Gmail">
+        <span>Gmail</span>
+      </a>
+      <button id="cw-composer-toggle" type="button" class="animate-bounce-in inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900 dark:bg-slate-700 text-white shadow-lg hover:scale-105 transition" aria-label="Open Quick Message Composer">
+        <span>Message Composer</span>
+      </button>
+    </div>
+
+    <!-- Primary Floating Trigger Button -->
+    <button id="contact-fab" type="button" class="pointer-events-auto w-13 h-13 p-3.5 rounded-full bg-gradient-to-br from-[#1877F2] to-[#5d4ff7] text-white shadow-logo-glow hover:scale-105 active:scale-95 transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1877F2]" aria-label="Toggle Contact Menu" aria-expanded="false">
+      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------- PRODUCT STUDIO RENDER GENERATOR --------------------
+      function buildProductRenderSvg(label, subtitle, accentA, accentB, kind) {
+        const shapeMap = {
+          audio: `<circle cx="300" cy="268" r="92" fill="none" stroke="${accentA}" stroke-width="10"/><rect x="195" y="250" width="44" height="106" rx="22" fill="${accentA}" opacity="0.9"/><rect x="361" y="250" width="44" height="106" rx="22" fill="${accentB}" opacity="0.9"/><path d="M208 250a92 92 0 01184 0" fill="none" stroke="#E2E8F0" stroke-width="12" stroke-linecap="round"/>`,
+          hub: `<rect x="214" y="164" width="172" height="224" rx="44" fill="#0D1528" stroke="${accentA}" stroke-width="7"/><circle cx="300" cy="266" r="54" fill="#080E1B" stroke="${accentB}" stroke-width="6"/><circle cx="300" cy="266" r="22" fill="${accentA}" opacity="0.9"/><path d="M236 356h128" stroke="#60A5FA" stroke-width="8" stroke-linecap="round"/>`,
+          fashion: `<path d="M235 170l65 34 65-34 52 44-34 56-33-18v152H238V252l-33 18-34-56 64-44z" fill="#0F172A" stroke="${accentA}" stroke-width="6" stroke-linejoin="round"/><path d="M276 192l24 52 24-52" fill="none" stroke="${accentB}" stroke-width="6" stroke-linecap="round"/>`,
+          phone: `<rect x="218" y="138" width="164" height="292" rx="30" fill="#0F172A" stroke="${accentA}" stroke-width="7"/><rect x="234" y="162" width="132" height="238" rx="18" fill="url(#glow)"/><circle cx="264" cy="194" r="16" fill="#0B1120" stroke="${accentB}" stroke-width="4"/><circle cx="264" cy="232" r="16" fill="#0B1120" stroke="${accentA}" stroke-width="4"/>`,
+          laptop: `<rect x="152" y="166" width="296" height="184" rx="16" fill="#0F172A" stroke="${accentA}" stroke-width="7"/><rect x="170" y="184" width="260" height="142" rx="8" fill="#131F3A"/><path d="M116 356h368l-22 30H138l-22-30z" fill="#1E293B" stroke="${accentB}" stroke-width="4"/>`,
+          sunglasses: `<rect x="148" y="226" width="128" height="84" rx="24" fill="#090D16" stroke="${accentA}" stroke-width="7"/><rect x="324" y="226" width="128" height="84" rx="24" fill="#090D16" stroke="${accentA}" stroke-width="7"/><path d="M276 254h48" stroke="${accentB}" stroke-width="9" stroke-linecap="round"/><path d="M148 250l-26-10M452 250l26-10" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round"/>`,
+          watch: `<rect x="252" y="128" width="96" height="62" rx="14" fill="#1E293B"/><rect x="252" y="366" width="96" height="62" rx="14" fill="#1E293B"/><rect x="206" y="184" width="188" height="188" rx="48" fill="#0F172A" stroke="${accentA}" stroke-width="8"/><circle cx="300" cy="278" r="56" fill="none" stroke="${accentB}" stroke-width="5" stroke-dasharray="10 8"/><path d="M300 278V238M300 278l32 18" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round"/>`
+        };
+        const artwork = shapeMap[kind] || shapeMap.audio;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#090E1A"/>
+              <stop offset="100%" stop-color="#15223E"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="${accentA}" stop-opacity="0.45"/>
+              <stop offset="65%" stop-color="${accentB}" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#090E1A" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="600" fill="url(#bg)"/>
+          <circle cx="300" cy="275" r="225" fill="url(#glow)"/>
+          ${artwork}
+          <text x="300" y="476" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="27" font-weight="700">${label}</text>
+          <text x="300" y="512" text-anchor="middle" fill="#94A3B8" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="500">${subtitle}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+      window.buildProductRenderSvg = buildProductRenderSvg;
+
+      STORE_CONFIG.productRenders = {
+        aetherAnc: buildProductRenderSvg('Aether Studio ANC', 'Spatial Audio Hardware', '#1877F2', '#5d4ff7', 'audio'),
+        novaAiHub: buildProductRenderSvg('Nova AI Hub', 'Edge Smart Hub', '#1877F2', '#5d4ff7', 'hub'),
+        chronosWatch: buildProductRenderSvg('Chronos Ultra Watch', 'Sapphire Chronograph', '#38BDF8', '#1877F2', 'watch'),
+        luminaBar: buildProductRenderSvg('AeroBook Pro 16', 'AI Creator Laptop', '#60A5FA', '#1877F2', 'laptop'),
+        pulseKeyboard: buildProductRenderSvg('Pulse Pro Smartphone', 'Flagship Camera Deck', '#5d4ff7', '#1877F2', 'phone'),
+        auraSensor: buildProductRenderSvg('Solstice Polarized Shades', 'Acetate Sunglasses', '#10B981', '#1877F2', 'sunglasses')
+      };
+
+      // -------------------- MOCK CATALOG DATA --------------------
+      const CATEGORIES = ['All', 'AI Hardware', 'Audio', 'Wearables', 'Workspace', 'Smart Home'];
+
+      const PRODUCTS = [
+        {
+          id: 'p-101',
+          name: 'Aether Studio ANC Headphones',
+          category: 'Audio',
+          price: 189,
+          rating: 4.9,
+          image: STORE_CONFIG.productRenders.aetherAnc,
+          description: 'Adaptive spatial audio headphones engineered with dual-mic AI noise cancellation, 45-hour battery life, and ultra-soft memory foam earcups.',
+          swatches: [
+            { name: 'Midnight Blue', hex: '#1877F2' },
+            { name: 'Obsidian Black', hex: '#0F172A' },
+            { name: 'Titanium Silver', hex: '#94A3B8' }
+          ]
+        },
+        {
+          id: 'p-102',
+          name: 'Nova AI Hub',
+          category: 'AI Hardware',
+          price: 129,
+          rating: 4.8,
+          image: STORE_CONFIG.productRenders.novaAiHub,
+          description: 'Ambient edge-AI smart hub with voice beam-forming array, Matter controller bridge, and glowing status ring.',
+          swatches: [
+            { name: 'Electric Violet', hex: '#5d4ff7' },
+            { name: 'Slate Graphite', hex: '#334155' }
+          ]
+        },
+        {
+          id: 'p-103',
+          name: 'Chronos Ultra Smart Watch',
+          category: 'Wearables',
+          price: 249,
+          rating: 4.7,
+          image: STORE_CONFIG.productRenders.chronosWatch,
+          description: 'Sapphire-glass luxury & smart wearable with continuous heart-rate, HRV recovery insights, GPS tracking, and 10-day standby endurance.',
+          swatches: [
+            { name: 'Carbon Black', hex: '#111827' },
+            { name: 'Cobalt Blue', hex: '#2563EB' },
+            { name: 'Arctic White', hex: '#E2E8F0' }
+          ]
+        },
+        {
+          id: 'p-104',
+          name: 'AeroBook Pro 16 Laptop',
+          category: 'Workspace',
+          price: 149,
+          rating: 4.9,
+          image: STORE_CONFIG.productRenders.luminaBar,
+          description: 'Slim CNC aluminum laptop workstation with high-refresh studio display, all-day battery life, and Thunderbolt connectivity.',
+          swatches: [
+            { name: 'Anodized Black', hex: '#0F172A' },
+            { name: 'Space Gray', hex: '#64748B' }
+          ]
+        },
+        {
+          id: 'p-105',
+          name: 'Pulse Pro 5G Smartphone',
+          category: 'AI Hardware',
+          price: 145,
+          rating: 4.8,
+          image: STORE_CONFIG.productRenders.pulseKeyboard,
+          description: 'Flagship mobile handset featuring pro triple-lens optics, LTPO OLED panel, and fast USB-C charging.',
+          swatches: [
+            { name: 'Indigo Night', hex: '#4338CA' },
+            { name: 'Steel Gray', hex: '#475569' }
+          ]
+        },
+        {
+          id: 'p-106',
+          name: 'Solstice Polarized Sunglasses',
+          category: 'Smart Home',
+          price: 59,
+          rating: 4.6,
+          image: STORE_CONFIG.productRenders.auraSensor,
+          description: 'Hand-finished acetate sunglasses with UV400 polarized lenses, anti-reflective coating, and balanced temple ergonomics.',
+          swatches: [
+            { name: 'Matte White', hex: '#F1F5F9' },
+            { name: 'Charcoal', hex: '#1E293B' }
+          ]
+        }
+      ];
+
+      // -------------------- APPLICATION STATE --------------------
+      const state = {
+        activeCategory: 'All',
+        searchQuery: '',
+        sortBy: 'featured',
+        cart: [], // { productId, name, price, swatch, qty, image }
+        activeProduct: null,
+        selectedSwatch: '',
+        isZoomed: false,
+        selectedPayment: STORE_CONFIG.paymentUiOptions[0]
+      };
+
+      // -------------------- DOM REFERENCES --------------------
+      const productGrid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      const categoryTabs = document.getElementById('category-tabs');
+      const aiFilterStatus = document.getElementById('ai-filter-status');
+      const searchInput = document.getElementById('ai-search-input');
+      const searchInputMobile = document.getElementById('ai-search-input-mobile');
+      const sortSelect = document.getElementById('sort-select');
+
+      const cartBadge = document.getElementById('cart-badge-count');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartItemsContainer = document.getElementById('cart-items-container');
+      const cartSubtotalEl = document.getElementById('cart-subtotal');
+      const cartTotalEl = document.getElementById('cart-total');
+      const proceedCheckoutBtn = document.getElementById('proceed-checkout-btn');
+
+      const qvModal = document.getElementById('quickview-modal');
+      const qvImage = document.getElementById('qv-image');
+      const qvZoomStage = document.getElementById('qv-zoom-stage');
+      const qvDemoToast = document.getElementById('qv-demo-toast');
+
+      const checkoutModal = document.getElementById('checkout-modal');
+      const paymentOptionsList = document.getElementById('payment-options-list');
+      const jsonWrapper = document.getElementById('json-payload-wrapper');
+      const jsonPre = document.getElementById('json-payload-pre');
+      const orderSuccessBanner = document.getElementById('order-success-banner');
+
+      const archDrawer = document.getElementById('arch-drawer');
+
+      // -------------------- INITIALIZE CONFIG LINKS --------------------
+      document.getElementById('brand-name-display').textContent = STORE_CONFIG.brandName;
+      const designerAvatar = document.getElementById('designer-avatar');
+      if (designerAvatar) {
+        designerAvatar.src = STORE_CONFIG.designerImage;
+      }
+      document.getElementById('webhook-endpoint-display').textContent = STORE_CONFIG.demoWebhookEndpoint;
+      document.getElementById('footer-email-link').href = 'mailto:' + STORE_CONFIG.email;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      document.getElementById('cw-whatsapp').href = STORE_CONFIG.whatsappUrl;
+      document.getElementById('cw-telegram').href = STORE_CONFIG.telegramUrl;
+      document.getElementById('cw-gmail').href = 'mailto:' + STORE_CONFIG.email;
+
+      // -------------------- THEME TOGGLE --------------------
+      const htmlEl = document.documentElement;
+      document.getElementById('theme-toggle-btn').addEventListener('click', function () {
+        htmlEl.classList.toggle('dark');
+      });
+
+      // -------------------- HERO 5-DOT AUTO SLIDER (1s) --------------------
+      const HERO_SLIDES = [
+        { offer: 'UI Showcase', title: 'MFI Mishu', sub: 'Frontend & AI Commerce UI Designer — Spec ready.', src: STORE_CONFIG.designerImage },
+        { offer: 'Save 18%', title: 'Aether Studio ANC', sub: 'Adaptive spatial audio with 45h battery life.', src: STORE_CONFIG.productRenders.aetherAnc },
+        { offer: 'New Drop', title: 'Nova AI Hub', sub: 'Edge smart hub with voice beam-forming array.', src: STORE_CONFIG.productRenders.novaAiHub },
+        { offer: 'Limited Offer', title: 'Chronos Ultra Watch', sub: 'Sapphire chronograph with 10-day standby.', src: STORE_CONFIG.productRenders.chronosWatch },
+        { offer: 'Flagship Deal', title: 'Pulse Pro 5G', sub: 'Triple-lens optics & LTPO OLED display.', src: STORE_CONFIG.productRenders.pulseKeyboard }
+      ];
+      let heroSlideIndex = 0;
+      const heroSideDots = document.getElementById('hero-side-dots');
+      const heroSlideImg = document.getElementById('hero-slide-image');
+      const heroSlideTitle = document.getElementById('hero-slide-title');
+      const heroSlideSub = document.getElementById('hero-slide-sub');
+      const heroSlideOffer = document.getElementById('hero-slide-offer');
+
+      function renderHeroSlider() {
+        const current = HERO_SLIDES[heroSlideIndex];
+        if (heroSlideImg) {
+          heroSlideImg.style.opacity = '0.35';
+          heroSlideImg.src = current.src;
+          heroSlideImg.alt = current.title;
+          requestAnimationFrame(() => { heroSlideImg.style.opacity = '1'; });
+        }
+        if (heroSlideOffer) heroSlideOffer.textContent = current.offer;
+        if (heroSlideTitle) heroSlideTitle.textContent = current.title;
+        if (heroSlideSub) heroSlideSub.textContent = current.sub;
+        if (heroSideDots) {
+          heroSideDots.innerHTML = '';
+          HERO_SLIDES.forEach(function (_, idx) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Show slide ' + (idx + 1));
+            dot.className = idx === heroSlideIndex
+              ? 'w-2 h-4 rounded-full bg-[#1877F2] transition-all duration-300'
+              : 'w-2 h-2 rounded-full bg-slate-400/60 dark:bg-slate-600 hover:bg-[#5d4ff7] transition-all duration-300';
+            dot.addEventListener('click', function () {
+              heroSlideIndex = idx;
+              renderHeroSlider();
+            });
+            heroSideDots.appendChild(dot);
+          });
+        }
+      }
+      renderHeroSlider();
+      setInterval(function () {
+        heroSlideIndex = (heroSlideIndex + 1) % HERO_SLIDES.length;
+        renderHeroSlider();
+      }, 1000);
+
+      // -------------------- RENDER CATEGORY TABS --------------------
+      function renderCategoryTabs() {
+        categoryTabs.innerHTML = '';
+        CATEGORIES.forEach(function (cat) {
+          const isActive = state.activeCategory === cat;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.textContent = cat;
+          btn.className = isActive
+            ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#1877F2] to-[#5d4ff7] text-white shadow-md shadow-[#1877F2]/25 transition shrink-0'
+            : 'px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#1877F2] transition shrink-0';
+          btn.addEventListener('click', function () {
+            state.activeCategory = cat;
+            renderCategoryTabs();
+            renderProducts();
+          });
+          categoryTabs.appendChild(btn);
+        });
+      }
+
+      // -------------------- AI-ASSISTED FILTER & SORT --------------------
+      function getFilteredProducts() {
+        const raw = state.searchQuery.trim().toLowerCase();
+        let maxPrice = Infinity;
+        const underMatch = raw.match(/under\s*\$?(\d+)/);
+        if (underMatch) {
+          maxPrice = parseFloat(underMatch[1]);
+        }
+        const cleaned = raw.replace(/under\s*\$?\d+/, '').trim();
+
+        let list = PRODUCTS.filter(function (p) {
+          const matchCat = state.activeCategory === 'All' || p.category === state.activeCategory;
+          const matchPrice = p.price <= maxPrice;
+          const matchText =
+            !cleaned ||
+            p.name.toLowerCase().includes(cleaned) ||
+            p.category.toLowerCase().includes(cleaned) ||
+            p.description.toLowerCase().includes(cleaned);
+          return matchCat && matchPrice && matchText;
+        });
+
+        if (state.sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+        if (state.sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+        if (state.sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+        if (underMatch) {
+          aiFilterStatus.textContent = 'AI Intent detected: Showing ' + list.length + ' item(s) under $' + maxPrice;
+        } else if (raw) {
+          aiFilterStatus.textContent = 'AI Search "' + state.searchQuery + '": ' + list.length + ' result(s)';
+        } else {
+          aiFilterStatus.textContent = 'Showing ' + list.length + ' product(s) in ' + state.activeCategory;
+        }
+
+        return list;
+      }
+
+      // -------------------- RENDER PRODUCTS --------------------
+      function renderProducts() {
+        const items = getFilteredProducts();
+        productGrid.innerHTML = '';
+
+        if (items.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        items.forEach(function (p) {
+          const card = document.createElement('article');
+          card.className = 'group rounded-3xl overflow-hidden bg-white dark:bg-[#0D1321] border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-[#1877F2]/50 transition-all duration-300 flex flex-col';
+          card.innerHTML = `
+            <div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-900 cursor-pointer" data-qv-id="${p.id}">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=buildProductRenderSvg('${p.name.replace(/'/g, '')}','${p.category}','#1877F2','#5d4ff7');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200 backdrop-blur">${p.category}</span>
+              <span class="absolute top-3 right-3 px-2 py-1 rounded-full text-[11px] font-bold bg-slate-950/75 text-amber-400 backdrop-blur">&#9733; ${p.rating}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-[#1877F2] transition cursor-pointer" data-qv-id="${p.id}">${p.name}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">${p.description}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <span class="font-display font-bold text-xl text-slate-900 dark:text-white">$${p.price.toFixed(2)}</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-qv-id="${p.id}" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-[#1877F2] hover:text-[#1877F2] transition">Quick View</button>
+                  <button type="button" data-add-id="${p.id}" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#1877F2] to-[#5d4ff7] hover:opacity-95 transition">Add</button>
+                </div>
+              </div>
+            </div>
+          `;
+          productGrid.appendChild(card);
+        });
+
+        productGrid.querySelectorAll('[data-qv-id]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            openQuickView(el.getAttribute('data-qv-id'));
+          });
+        });
+
+        productGrid.querySelectorAll('[data-add-id]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const prod = PRODUCTS.find(x => x.id === el.getAttribute('data-add-id'));
+            if (prod) addToCart(prod, prod.swatches[0].name);
+          });
+        });
+      }
+
+      // -------------------- QUICK-VIEW MODAL --------------------
+      function openQuickView(productId) {
+        const p = PRODUCTS.find(x => x.id === productId);
+        if (!p) return;
+        state.activeProduct = p;
+        state.selectedSwatch = p.swatches[0].name;
+        state.isZoomed = false;
+        qvImage.style.transform = 'scale(1)';
+        if (qvDemoToast) qvDemoToast.classList.add('hidden');
+        document.getElementById('qv-category').textContent = p.category;
+        document.getElementById('qv-rating').textContent = '★ ' + p.rating + ' / 5.0';
+        document.getElementById('qv-title').textContent = p.name;
+        document.getElementById('qv-price').textContent = '$' + p.price.toFixed(2);
+        document.getElementById('qv-description').textContent = p.description;
+        qvImage.src = p.image;
+        qvImage.alt = p.name;
+
+        const swatchWrap = document.getElementById('qv-swatches');
+        swatchWrap.innerHTML = '';
+        document.getElementById('qv-selected-swatch-label').textContent = state.selectedSwatch;
+
+        p.swatches.forEach(function (sw, idx) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.title = sw.name;
+          b.setAttribute('aria-label', 'Select color ' + sw.name);
+          b.style.backgroundColor = sw.hex;
+          b.className = 'w-8 h-8 rounded-full border-2 transition ' + (idx === 0 ? 'ring-2 ring-[#1877F2] ring-offset-2 dark:ring-offset-[#0D1321] border-white' : 'border-slate-300 dark:border-slate-600');
+          b.addEventListener('click', function () {
+            state.selectedSwatch = sw.name;
+            document.getElementById('qv-selected-swatch-label').textContent = sw.name;
+            Array.from(swatchWrap.children).forEach(c => {
+              c.className = 'w-8 h-8 rounded-full border-2 border-slate-300 dark:border-slate-600 transition';
+            });
+            b.className = 'w-8 h-8 rounded-full border-2 ring-2 ring-[#1877F2] ring-offset-2 dark:ring-offset-[#0D1321] border-white transition';
+          });
+          swatchWrap.appendChild(b);
+        });
+
+        qvModal.classList.remove('hidden');
+        qvModal.classList.add('flex');
+      }
+
+      function closeQuickView() {
+        qvModal.classList.add('hidden');
+        qvModal.classList.remove('flex');
+      }
+
+      function toggleZoom() {
+        state.isZoomed = !state.isZoomed;
+        qvImage.style.transform = state.isZoomed ? 'scale(1.65)' : 'scale(1)';
+        qvZoomStage.style.cursor = state.isZoomed ? 'zoom-out' : 'zoom-in';
+      }
+
+      function resetZoom() {
+        state.isZoomed = false;
+        qvImage.style.transform = 'scale(1)';
+        qvZoomStage.style.cursor = 'zoom-in';
+      }
+
+      qvZoomStage.addEventListener('mouseenter', function () {
+        if (!state.isZoomed) qvImage.style.transform = 'scale(1.18)';
+      });
+      qvZoomStage.addEventListener('mouseleave', function () {
+        if (!state.isZoomed) qvImage.style.transform = 'scale(1)';
+      });
+      qvZoomStage.addEventListener('click', toggleZoom);
+      document.getElementById('qv-zoom-toggle').addEventListener('click', toggleZoom);
+      document.getElementById('qv-zoom-reset').addEventListener('click', resetZoom);
+      document.getElementById('qv-close-btn').addEventListener('click', closeQuickView);
+      document.getElementById('qv-add-to-cart').addEventListener('click', function () {
+        if (state.activeProduct) {
+          addToCart(state.activeProduct, state.selectedSwatch);
+          closeQuickView();
+          openCart();
+        }
+      });
+      document.getElementById('qv-buy-now-btn').addEventListener('click', function () {
+        if (qvDemoToast) {
+          qvDemoToast.classList.remove('hidden');
+        }
+      });
+
+      // -------------------- CART LOGIC --------------------
+      function addToCart(product, swatchName) {
+        const existing = state.cart.find(item => item.productId === product.id && item.swatch === swatchName);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            productId: product.id,
+            name: product.name,
+            price: product.price,
+            swatch: swatchName,
+            qty: 1,
+            image: product.image
+          });
+        }
+        renderCart();
+      }
+
+      function renderCart() {
+        const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
+        const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        cartBadge.textContent = count;
+        cartSubtotalEl.textContent = '$' + subtotal.toFixed(2);
+        cartTotalEl.textContent = '$' + subtotal.toFixed(2);
+        proceedCheckoutBtn.disabled = state.cart.length === 0;
+
+        cartItemsContainer.innerHTML = '';
+        if (state.cart.length === 0) {
+          cartItemsContainer.innerHTML = '<div class="text-center py-12 text-sm text-slate-500 dark:text-slate-400">Your cart is currently empty.</div>';
+          return;
+        }
+
+        state.cart.forEach(function (item, idx) {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800';
+          row.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold text-slate-900 dark:text-white truncate">${item.name}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">${item.swatch} &bull; $${item.price.toFixed(2)}</div>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" data-dec="${idx}" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:bg-[#1877F2] hover:text-white transition" aria-label="Decrease quantity">-</button>
+                <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+                <button type="button" data-inc="${idx}" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:bg-[#1877F2] hover:text-white transition" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <button type="button" data-rem="${idx}" class="text-slate-400 hover:text-rose-500 p-1 text-lg" aria-label="Remove item">&times;</button>
+          `;
+          cartItemsContainer.appendChild(row);
+        });
+
+        cartItemsContainer.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {
+          state.cart[+b.dataset.inc].qty += 1;
+          renderCart();
+        }));
+        cartItemsContainer.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => {
+          const idx = +b.dataset.dec;
+          if (state.cart[idx].qty > 1) state.cart[idx].qty -= 1;
+          else state.cart.splice(idx, 1);
+          renderCart();
+        }));
+        cartItemsContainer.querySelectorAll('[data-rem]').forEach(b => b.addEventListener('click', () => {
+          state.cart.splice(+b.dataset.rem, 1);
+          renderCart();
+        }));
+      }
+
+      function openCart() {
+        cartDrawer.classList.remove('hidden');
+        cartDrawer.classList.add('flex');
+      }
+      function closeCart() {
+        cartDrawer.classList.add('hidden');
+        cartDrawer.classList.remove('flex');
+      }
+
+      document.getElementById('open-cart-btn').addEventListener('click', openCart);
+      document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+
+      // -------------------- CHECKOUT MODAL & JSON PAYLOAD --------------------
+      function renderPaymentOptions() {
+        paymentOptionsList.innerHTML = '';
+        STORE_CONFIG.paymentUiOptions.forEach(function (opt) {
+          const selected = state.selectedPayment === opt;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition ' +
+            (selected
+              ? 'border-[#1877F2] bg-[#1877F2]/10 text-[#1877F2] dark:text-indigo-300'
+              : 'border-slate-200 dark:border-slate-700 hover:border-[#1877F2]');
+          btn.textContent = opt;
+          btn.addEventListener('click', function () {
+            state.selectedPayment = opt;
+            renderPaymentOptions();
+            updateOrderPayload();
+          });
+          paymentOptionsList.appendChild(btn);
+        });
+      }
+
+      function updateOrderPayload() {
+        const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const payload = {
+          orderId: 'DEMO-' + Math.floor(100000 + Math.random() * 900000),
+          host: 'github-pages-static-demo',
+          merchant: STORE_CONFIG.brandName,
+          paymentUiSelected: state.selectedPayment,
+          webhookTarget: STORE_CONFIG.demoWebhookEndpoint,
+          currency: 'USD',
+          totalAmount: Number(subtotal.toFixed(2)),
+          items: state.cart.map(i => ({ id: i.productId, name: i.name, swatch: i.swatch, qty: i.qty, unitPrice: i.price })),
+          timestamp: new Date().toISOString()
+        };
+        jsonPre.textContent = JSON.stringify(payload, null, 2);
+      }
+
+      proceedCheckoutBtn.addEventListener('click', function () {
+        closeCart();
+        orderSuccessBanner.classList.add('hidden');
+        renderPaymentOptions();
+        updateOrderPayload();
+        checkoutModal.classList.remove('hidden');
+        checkoutModal.classList.add('flex');
+      });
+
+      function closeCheckout() {
+        checkoutModal.classList.add('hidden');
+        checkoutModal.classList.remove('flex');
+      }
+      document.getElementById('checkout-close-btn').addEventListener('click', closeCheckout);
+      document.getElementById('toggle-json-btn').addEventListener('click', function () {
+        jsonWrapper.classList.toggle('hidden');
+      });
+      document.getElementById('confirm-demo-order-btn').addEventListener('click', function () {
+        updateOrderPayload();
+        orderSuccessBanner.classList.remove('hidden');
+      });
+
+      // -------------------- ARCHITECTURE DRAWER --------------------
+      function openArch() {
+        archDrawer.classList.remove('hidden');
+        archDrawer.classList.add('flex');
+      }
+      function closeArch() {
+        archDrawer.classList.add('hidden');
+        archDrawer.classList.remove('flex');
+      }
+      document.getElementById('open-arch-btn').addEventListener('click', openArch);
+      document.getElementById('hero-arch-btn').addEventListener('click', openArch);
+      document.getElementById('footer-arch-btn').addEventListener('click', openArch);
+      document.getElementById('arch-close-btn').addEventListener('click', closeArch);
+
+      // -------------------- SEARCH & SORT LISTENERS --------------------
+      function handleSearch(val) {
+        state.searchQuery = val;
+        if (searchInput && searchInput.value !== val) searchInput.value = val;
+        if (searchInputMobile && searchInputMobile.value !== val) searchInputMobile.value = val;
+        renderProducts();
+      }
+      searchInput.addEventListener('input', e => handleSearch(e.target.value));
+      searchInputMobile.addEventListener('input', e => handleSearch(e.target.value));
+      sortSelect.addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+      document.getElementById('reset-filters-btn').addEventListener('click', function () {
+        state.activeCategory = 'All';
+        handleSearch('');
+        renderCategoryTabs();
+      });
+
+      // -------------------- FLOATING CONTACT WIDGET --------------------
+      const contactFab = document.getElementById('contact-fab');
+      const contactChannels = document.getElementById('contact-channels');
+      const contactComposer = document.getElementById('contact-composer');
+
+      contactFab.addEventListener('click', function () {
+        const isHidden = contactChannels.classList.contains('hidden');
+        contactChannels.classList.toggle('hidden', !isHidden);
+        contactChannels.classList.toggle('flex', isHidden);
+        contactFab.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        if (!isHidden) contactComposer.classList.add('hidden');
+      });
+
+      document.getElementById('cw-composer-toggle').addEventListener('click', function () {
+        contactComposer.classList.toggle('hidden');
+      });
+      document.getElementById('composer-close-btn').addEventListener('click', function () {
+        contactComposer.classList.add('hidden');
+      });
+      document.getElementById('send-composer-tg').addEventListener('click', function () {
+        window.open(STORE_CONFIG.telegramUrl, '_blank', 'noopener,noreferrer');
+      });
+      document.getElementById('send-composer-email').addEventListener('click', function () {
+        const msg = encodeURIComponent(document.getElementById('composer-text').value || 'Hi MFI Mishu, I would like to discuss an e-commerce project.');
+        window.location.href = 'mailto:' + STORE_CONFIG.email + '?subject=' + encodeURIComponent('E-Commerce Inquiry') + '&body=' + msg;
+      });
+
+      // -------------------- GLOBAL ESCAPE KEY HANDLER --------------------
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeQuickView();
+          closeCart();
+          closeCheckout();
+          closeArch();
+          contactChannels.classList.add('hidden');
+          contactChannels.classList.remove('flex');
+          contactComposer.classList.add('hidden');
+        }
+      });
+
+      // -------------------- INITIAL RENDER --------------------
+      renderCategoryTabs();
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
